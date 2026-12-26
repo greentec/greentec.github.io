@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>abolicphobia: fxhash works</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<a href="../homepage.html">← greentec</a>
+<h1>abolicphobia</h1>
+<p class="mut">2022년부터 2024년까지 fxhash에 발표한 제너러티브 아트. 모든 작품은 브라우저에서 실시간으로 그려집니다.</p>
+<div class="grid" id="grid"></div>
+</main>
+<script src="works.js"></script>
+<script>
+FX_WORKS.forEach(function (w) {
+  var a = document.createElement('a'), img = new Image(), b = document.createElement('b'), s = document.createElement('span');
+  a.href = 'view.html?work=' + w.slug;
+  img.src = 'thumbs/' + w.slug + '.jpg'; img.alt = ''; img.loading = 'lazy';
+  b.textContent = w.name;
+  s.className = 'mut'; s.textContent = w.date.slice(0, 7).replace('-', '.');
+  a.append(img, b, s);
+  document.getElementById('grid').append(a);
+});
+</script>
+</body>
+</html>

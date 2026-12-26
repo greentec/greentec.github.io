@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>abolicphobia</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<a href="index.html">← 전체 작품</a>
+<div class="view">
+  <div id="stage"></div>
+  <div>
+    <h1 id="name"></h1>
+    <div class="mut" id="date"></div>
+    <div class="row"><button class="main" id="gen">새로 생성</button></div>
+    <div class="row"><label>발행된 에디션 <select id="ed"></select></label></div>
+    <p id="slow" hidden>계산량이 많은 작품입니다. 그림이 나타날 때까지 화면이 한동안 멈출 수 있습니다.</p>
+    <p class="desc" id="desc"></p>
+    <p class="mut">키보드 조작은 작품을 한 번 클릭한 뒤에 됩니다. <a id="full" target="_blank" rel="noopener">작품만 새 창에서 보기</a></p>
+    <p class="mut">시드 <code id="seed"></code></p>
+  </div>
+</div>
+</main>
+<script src="works.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var q = new URLSearchParams(location.search);
+  var w = FX_WORKS.find(function (x) { return x.slug === q.get('work'); });
+  if (!w) { location.replace('index.html'); return; }
+  document.title = w.name + ' · abolicphobia';
+  $('name').textContent = w.name;
+  $('date').textContent = w.date;
+  $('desc').textContent = w.desc;
+  if (w.slug === 'planet') $('slow').hidden = false;
+
+  var ed = $('ed');
+  ed.add(new Option('새로 생성한 결과', ''));
+  w.editions.forEach(function (e) { ed.add(new Option('#' + e[0], e[0])); });
+
+  function randomHash() {
+    var a = '123456789abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ', s = 'oo';
+    for (var i = 0; i < 49; i++) s += a[Math.floor(Math.random() * a.length)];
+    return s;
+  }
+  // 작품은 원래 캔버스 크기로 실행하고, 화면 폭에 맞춰 확대/축소만 한다.
+  var size = { 'paintmove': [2048, 2048], 'watercolor': [1024, 1024], 'city-lights': [1024, 1024],
+    'sea-of-shapes': [900, 606], 'spread': [800, 800], 'zero-player-game': [635, 635] }[w.slug] || [600, 600];
+  function fit() {
+    var k = $('stage').clientWidth / size[0];
+    $('stage').style.height = size[1] * k + 'px';
+    if ($('stage').firstChild) $('stage').firstChild.style.transform = 'scale(' + k + ')';
+  }
+  window.addEventListener('resize', fit);
+  // query: 원본 토큰에 기록된 "fxhash=..." 문자열. 원본 코드는 수정하지 않고 시드만 넘긴다.
+  function show(query, no) {
+    var src = 'works/' + w.slug + '/index.html?' + query;
+    var hash = new URLSearchParams(query.split('#')[0]).get('fxhash');
+    var f = document.createElement('iframe');
+    f.src = src; f.title = w.name; f.scrolling = 'no';
+    f.style.width = size[0] + 'px'; f.style.height = size[1] + 'px';
+    $('stage').replaceChildren(f);
+    fit();
+    $('full').href = src; $('seed').textContent = hash; ed.value = no || '';
+    history.replaceState(null, '', '?work=' + w.slug + (no ? '&edition=' + no : '&seed=' + hash));
+  }
+  function edition(no) {
+    var e = w.editions.find(function (x) { return x[0] === Number(no); });
+    if (e) show(e[1], e[0]);
+    return !!e;
+  }
+  function generate() { show('fxhash=' + randomHash()); }
+
+  $('gen').onclick = generate;
+  ed.onchange = function () { if (!edition(ed.value)) generate(); };
+  var seed = q.get('seed');
+  if (/^o[1-9A-Za-z]{50}$/.test(seed || '')) show('fxhash=' + seed);
+  else if (!edition(q.get('edition'))) edition(w.editions[0][0]);
+})();
+</script>
+</body>
+</html>

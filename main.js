@@ -3,23 +3,23 @@ var homepage = {};
 homepage.cardList = {
   'metro' : {
     imageSrc : 'playground/image/metro.png',
-    link : 'https://www.fxhash.xyz/generative/15606',
-    desc : 'Javascript, fxhash link'
+    link : 'fxhash/view.html?work=metro',
+    desc : 'Javascript, generative art'
   },
   'maze' : {
     imageSrc : 'playground/image/maze.png',
-    link : 'https://www.fxhash.xyz/generative/13625',
-    desc : 'Javascript, fxhash link'
+    link : 'fxhash/view.html?work=maze',
+    desc : 'Javascript, generative art'
   },
   'zero-player stained glass' : {
     imageSrc : 'playground/image/zeroPlayerStainedGlass.png',
-    link : 'https://www.fxhash.xyz/generative/10204',
-    desc : 'Javascript, fxhash link'
+    link : 'fxhash/view.html?work=zero-player-stained-glass',
+    desc : 'Javascript, generative art'
   },
   'zero-player game' : {
     imageSrc : 'playground/image/zeroPlayerGame.png',
-    link : 'https://www.fxhash.xyz/generative/9690',
-    desc : 'Javascript, fxhash link'
+    link : 'fxhash/view.html?work=zero-player-game',
+    desc : 'Javascript, generative art'
   },
   'WaterColor' : {
     imageSrc : 'playground/image/watercolor.png',

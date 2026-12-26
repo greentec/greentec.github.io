@@ -1,0 +1,17 @@
+html, body {
+    height: 100%;
+    background-color: black;
+    overflow: hidden;
+    margin: 0;
+}
+#container {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#transbox {
+    position: relative;
+    width: 900px;
+    height: 606px;
+}

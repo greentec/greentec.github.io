@@ -1,26 +1,6 @@
 var homepage = {};
 
 homepage.cardList = {
-  'metro' : {
-    imageSrc : 'playground/image/metro.png',
-    link : 'fxhash/view.html?work=metro',
-    desc : 'Javascript, generative art'
-  },
-  'maze' : {
-    imageSrc : 'playground/image/maze.png',
-    link : 'fxhash/view.html?work=maze',
-    desc : 'Javascript, generative art'
-  },
-  'zero-player stained glass' : {
-    imageSrc : 'playground/image/zeroPlayerStainedGlass.png',
-    link : 'fxhash/view.html?work=zero-player-stained-glass',
-    desc : 'Javascript, generative art'
-  },
-  'zero-player game' : {
-    imageSrc : 'playground/image/zeroPlayerGame.png',
-    link : 'fxhash/view.html?work=zero-player-game',
-    desc : 'Javascript, generative art'
-  },
   'WaterColor' : {
     imageSrc : 'playground/image/watercolor.png',
     link : 'https://codepen.io/greentec/pen/Ogrjwx',
@@ -111,6 +91,11 @@ homepage.cardList = {
 
 $(document).ready(function() {
   var cards = $('#playgroundCards');
+
+  // fxhash works (fxhash/works.js) come first, newest to oldest
+  FX_WORKS.forEach(function(work) {
+    cards.append('<div class="ui card"><a class="image" href="fxhash/view.html?work=' + work.slug + '"><img src="fxhash/thumbs/' + work.slug + '.jpg" style="aspect-ratio:1;object-fit:cover"></a><div class="content"><div class="header">' + work.name + '</div><div class="meta">Javascript, generative art</div></div></div>')
+  });
 
   for (var cardName in homepage.cardList) {
     var cardObj = homepage.cardList[cardName];
